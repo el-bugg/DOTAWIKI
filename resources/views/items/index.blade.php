@@ -1,5 +1,5 @@
 <x-layout>
-    <x-slot:title>Artifacts Archive - Frozen Wiki</x-slot>
+    <x-slot:title>Artifacts Archive - Dota Wiki</x-slot>
    <script src="https://unpkg.com/@popperjs/core@2"></script>
 <script src="https://unpkg.com/tippy.js@6"></script>
 

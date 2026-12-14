@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ config('app.name', 'Frozen Wiki') }}</title>
+    <title>{{ config('app.name', 'Dota Wiki') }}</title>
     
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=cinzel:400,700|roboto:300,400,500,700&display=swap" rel="stylesheet" />
@@ -72,7 +72,7 @@
         <div class="absolute top-6 left-8 flex items-center gap-3">
             <div class="w-3 h-3 rounded-full bg-cyan-400 shadow-[0_0_15px_#22d3ee] animate-pulse"></div>
             <h1 class="font-cinzel text-lg tracking-[0.2em] text-white uppercase font-bold">
-                FROZEN <span class="text-cyan-400">WIKI</span>
+                DOTA <span class="text-cyan-400">WIKI</span>
             </h1>
         </div>
 
@@ -81,7 +81,7 @@
         </div>
 
         <div class="py-4 text-center text-[10px] text-slate-600 font-cinzel tracking-wider uppercase">
-            &copy; {{ date('Y') }} Frozen Wiki Realm.
+            &copy; {{ date('Y') }} Dota Wiki Realm.
         </div>
     </div>
 

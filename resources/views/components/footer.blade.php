@@ -8,7 +8,7 @@
                 <p class="text-secondary small mt-3">
                     The ultimate community resource for Dota 2. Detailed stats, mechanics, and guides for the Ancient.
                 </p>
-                <p class="text-secondary small">&copy; {{ date('Y') }} Frozen Wiki. All rights reserved.</p>
+                <p class="text-secondary small">&copy; {{ date('Y') }} Dota Wiki. All rights reserved.</p>
             </div>
             
             <div class="col-md-2">

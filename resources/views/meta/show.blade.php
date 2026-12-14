@@ -1,5 +1,5 @@
 <x-layout>
-    <x-slot:title>{{ $hero->name_localized }} Details - Frozen Wiki</x-slot>
+    <x-slot:title>{{ $hero->name_localized }} Details - Dota Wiki</x-slot>
 
     <div class="hero-navigation">
         <a href="{{ route('heroes.show', $prevHero->id) }}" class="nav-arrow prev-arrow text-decoration-none">

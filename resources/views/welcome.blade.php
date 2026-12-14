@@ -1,5 +1,5 @@
 <x-layout>
-    <x-slot:title>Welcome to Frozen Wiki</x-slot>
+    <x-slot:title>Welcome to Dota Wiki</x-slot>
 
     <div class="position-relative d-flex align-items-center justify-content-center text-center"
         style="height: 100vh; background: #000;">
@@ -14,7 +14,7 @@
         </div>
 
         <div class="position-relative z-2 container fade-in-anim">
-            <h1 class="display-1 frozen-text mb-4" data-text="FROZEN WIKI">FROZEN WIKI</h1>
+            <h1 class="display-1 frozen-text mb-4" data-text="DOTA WIKI">DOTA WIKI</h1>
             <p class="lead text-light mb-5" style="max-width: 700px; margin: 0 auto; text-shadow: 0 2px 4px black;">
                 The ultimate database for the Ancient.
             </p>

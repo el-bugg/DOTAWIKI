@@ -1,5 +1,5 @@
 <x-layout>
-    <x-slot:title>{{ $hero->name_localized }} - Frozen Wiki</x-slot>
+    <x-slot:title>{{ $hero->name_localized }} - Dota Wiki</x-slot>
 
     {{-- HERO HEADER SECTION (FIXED LAYOUT) --}}
     <div class="hero-header-wrapper">
@@ -127,7 +127,7 @@
 
         {{-- ABILITIES SECTION --}}
         <div class="container-fluid py-5 px-0 fade-in-anim" style="animation-delay: 0.6s;">
-            <h3 class="text-center text-ice mb-5 font-cinzel" style="letter-spacing: 5px;">ABILITIES OF THE FROZEN</h3>
+            <h3 class="text-center text-ice mb-5 font-cinzel" style="letter-spacing: 5px;">ABILITIES OF THE ANCIENT</h3>
             
             @if($hero->abilities->count() > 0)
                 <div id="abilityCarousel" class="carousel slide" data-bs-ride="false">

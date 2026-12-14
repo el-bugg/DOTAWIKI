@@ -1,5 +1,5 @@
 <x-layout>
-    <x-slot:title>Frozen Meta - Strategy & Statistics</x-slot>
+    <x-slot:title>Dota Meta - Strategy & Statistics</x-slot>
 
     <div class="container py-5 mt-5">
         <div class="mb-5 text-center">

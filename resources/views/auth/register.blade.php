@@ -11,7 +11,7 @@
                     Join the Ranks
                 </h2>
                 <p class="text-slate-400 text-sm mt-2 font-roboto">
-                    Begin your legacy in the Frozen Realm, <span id="heroName" class="text-cyan-400 font-bold">SHADOW FIEND</span>.
+                    Begin your legacy in the Dota Realm, <span id="heroName" class="text-cyan-400 font-bold">SHADOW FIEND</span>.
                 </p>
             </div>
 
