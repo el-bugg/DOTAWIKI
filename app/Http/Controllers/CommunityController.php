@@ -10,71 +10,60 @@ use Illuminate\Support\Facades\Auth;
 class CommunityController extends Controller
 {
     public function index()
-{
-    $posts = Post::with('user', 'likes', 'comments')->latest()->get();
-    
-    // Pastikan Model Hero dan Item punya kolom 'image' atau sesuaikan path-nya
-    // Contoh return: id, name, image (url/path)
-    $heroes = \App\Models\Hero::select('id', 'name', 'image')->orderBy('name')->get(); 
-    $items = \App\Models\Item::select('id', 'name', 'image')->orderBy('name')->get();
+    {
+        $posts = Post::with('user')->withCount(['likes', 'comments'])->latest()->get();
 
-    return view('community.index', compact('posts', 'heroes', 'items'));
-}
+        $heroes = \App\Models\Hero::select('id', 'name_localized', 'img_url')->orderBy('name_localized')->get();
+        $items = \App\Models\Item::select('id', 'dname', 'img_url')->orderBy('dname')->get();
+
+        return view('community.index', compact('posts', 'heroes', 'items'));
+    }
 
     public function store(Request $request)
-{
-    // 1. Tentukan aturan dasar (Wajib untuk semua form)
-    $rules = [
-        'category' => 'required|string',
-        'content'  => 'required|string|max:1000',
-        'image'    => 'nullable|image|max:2048', // Opsional untuk keduanya
-    ];
-
-    // 2. Tambahkan aturan KHUSUS jika postingan datang dari Community (Tab Match/Build)
-    if ($request->category === 'match_result') {
-        $rules['hero_name'] = 'required|string';
-        $rules['match_result'] = 'required|in:Win,Loss';
-        $rules['kda'] = 'required|string';
-    } 
-    elseif ($request->category === 'hero_build' || $request->category === 'item_build') {
-        $rules['hero_id'] = 'required|exists:heroes,id';
-        $rules['items'] = 'nullable|array';
-    }
-    
-
-    // 3. Jalankan Validasi Dinamis
-    $validated = $request->validate($rules);
-
-    // 4. Proses Upload Gambar (Sama untuk keduanya)
-    $imagePath = null;
-    if ($request->hasFile('image')) {
-        $imagePath = $request->file('image')->store('posts', 'public');
-    }
-
-    // 5. Siapkan Data Tambahan (Match Data) hanya jika kategori match
-    $matchData = null;
-    if ($request->category === 'match_result') {
-        $matchData = [
-            'hero_name' => $request->hero_name,
-            'result'    => $request->match_result,
-            'kda'       => $request->kda,
+    {
+        $rules = [
+            'category' => 'required|in:general,match_result,hero_build,item_build',
+            'content' => 'required|string|max:1000',
+            'image' => 'nullable|file|mimes:jpg,jpeg,png,webp,mp4,mov,avi|max:5120',
         ];
+
+        if ($request->category === 'match_result') {
+            $rules['hero_name'] = 'required|string';
+            $rules['match_result'] = 'required|in:Win,Loss';
+            $rules['kda'] = 'required|string';
+        } elseif (in_array($request->category, ['hero_build', 'item_build'])) {
+            $rules['hero_id'] = 'required|exists:heroes,id';
+            $rules['items'] = 'nullable|array';
+        }
+
+        $request->validate($rules);
+
+        $imagePath = null;
+        if ($request->hasFile('image')) {
+            $imagePath = $request->file('image')->store('posts', 'public');
+        }
+
+        $matchData = null;
+        if ($request->category === 'match_result') {
+            $matchData = [
+                'hero_name' => $request->hero_name,
+                'result' => $request->match_result,
+                'kda' => $request->kda,
+            ];
+        }
+
+        Post::create([
+            'user_id' => Auth::id(),
+            'category' => $request->category,
+            'content' => $request->content,
+            'image' => $imagePath,
+            'hero_id' => $request->hero_id ?? null,
+            'match_data' => $matchData,
+            'recommended_items' => $request->items ?? null,
+        ]);
+
+        return back()->with('success', 'Postingan berhasil diterbitkan!');
     }
-
-    // 6. Simpan ke Database
-    $post = Post::create([
-        'user_id'    => Auth::id(),
-        'category'   => $request->category, // Ini otomatis mendeteksi 'general' atau 'match'
-        'content'    => $request->content,
-        'image'      => $imagePath,
-        'hero_id'    => $request->hero_id ?? null, // Pakai null operator agar form dashboard profile gak error
-        'match_data' => $matchData,            // Laravel otomatis mengubah array jadi JSON jika di-cast di model
-        // PERBAIKAN DISINI: Ganti 'items' menjadi 'recommended_items'
-        'recommended_items' => $request->items ?? null,
-    ]);
-
-    return back()->with('success', 'Postingan berhasil diterbitkan!');
-}
 
     public function destroy(Post $post)
     {

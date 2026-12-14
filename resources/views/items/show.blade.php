@@ -179,8 +179,8 @@
                         <h5 class="!text-white !font-cinzel !text-xs !font-bold !tracking-widest !mb-4">Recent Guides</h5>
                         <div class="!space-y-3">
                             @forelse($communityGuides->take(3) as $guide)
-                                <a href="#" class="!block !p-4 !bg-black/20 !rounded-xl !border !border-white/5 hover:!bg-white/5 hover:!border-cyan-500/30 !transition-all group !no-underline">
-                                    <h6 class="!text-slate-200 !font-bold !text-sm !mb-1 group-hover:!text-cyan-400">{{ $guide->title }}</h6>
+                                <a href="{{ route('community.index') }}" class="!block !p-4 !bg-black/20 !rounded-xl !border !border-white/5 hover:!bg-white/5 hover:!border-cyan-500/30 !transition-all group !no-underline">
+                                    <h6 class="!text-slate-200 !font-bold !text-sm !mb-1 group-hover:!text-cyan-400">{{ \Illuminate\Support\Str::limit($guide->content, 60) }}</h6>
                                     <div class="!flex !items-center !gap-2">
                                         <div class="w-4 h-4 rounded-full bg-slate-700"></div>
                                         <span class="!text-[10px] !text-slate-500 !font-bold !uppercase">{{ $guide->user->name }}</span>

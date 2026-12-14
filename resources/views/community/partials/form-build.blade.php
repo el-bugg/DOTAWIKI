@@ -1,6 +1,6 @@
-<form action="{{ route('community.store') }}" method="POST" class="space-y-4">
+<form action="{{ route('community.store') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
     @csrf
-    <input type="hidden" name="category" value="item_build">
+    <input type="hidden" name="category" value="{{ $buildCategory ?? 'item_build' }}">
 
     <div class="relative" x-data="{ 
         open: false, 
@@ -15,9 +15,9 @@
             class="w-full bg-black/40 border border-white/10 rounded-lg p-2 flex justify-between items-center hover:border-ice/50 transition h-14">
             <template x-if="selected">
                 <div class="flex items-center gap-4">
-                    <img :src="'/storage/' + selected.image" class="w-10 h-10 rounded border border-ice/50 object-cover shadow-[0_0_10px_#00d2ff]"> 
+                    <img :src="selected.img_url" class="w-10 h-10 rounded border border-ice/50 object-cover shadow-[0_0_10px_#00d2ff]"> 
                     <div class="text-left">
-                        <span x-text="selected.name" class="text-white font-bold block"></span>
+                        <span x-text="selected.name_localized" class="text-white font-bold block"></span>
                         <span class="text-[10px] text-ice">Hero Selected</span>
                     </div>
                 </div>
@@ -34,11 +34,11 @@
             <div class="sticky top-0 bg-[#0b121e] p-2 border-b border-white/10">
                 <input x-model="search" type="text" placeholder="Cari..." class="w-full bg-black/50 border border-white/20 rounded px-2 py-1 text-xs text-white focus:border-ice outline-none">
             </div>
-            <template x-for="hero in heroes.filter(h => h.name.toLowerCase().includes(search.toLowerCase()))" :key="hero.id">
+            <template x-for="hero in heroes.filter(h => h.name_localized.toLowerCase().includes(search.toLowerCase()))" :key="hero.id">
                 <div @click="selected = hero; open = false" 
                      class="flex items-center gap-3 px-3 py-2 hover:bg-ice/10 cursor-pointer border-b border-white/5 transition">
-                    <img :src="'/storage/' + hero.image" class="w-8 h-8 rounded object-cover">
-                    <span x-text="hero.name" class="text-gray-300 text-sm"></span>
+                    <img :src="hero.img_url" class="w-8 h-8 rounded object-cover">
+                    <span x-text="hero.name_localized" class="text-gray-300 text-sm"></span>
                 </div>
             </template>
         </div>
@@ -60,7 +60,7 @@
                          class="aspect-square bg-black/40 border border-white/10 rounded-lg flex flex-col items-center justify-center cursor-pointer hover:border-ice/50 hover:shadow-[0_0_10px_rgba(0,210,255,0.2)] transition group relative overflow-hidden">
                         
                         <template x-if="selected">
-                            <img :src="'/storage/' + selected.image" class="w-full h-full object-cover">
+                            <img :src="selected.img_url" class="w-full h-full object-cover">
                         </template>
                         
                         <template x-if="!selected">
@@ -70,18 +70,18 @@
                             </div>
                         </template>
                         
-                        <div x-show="selected" class="absolute bottom-0 w-full bg-black/80 text-[8px] text-center text-white py-0.5 truncate" x-text="selected ? selected.name : ''"></div>
+                        <div x-show="selected" class="absolute bottom-0 w-full bg-black/80 text-[8px] text-center text-white py-0.5 truncate" x-text="selected ? selected.dname : ''"></div>
                     </div>
 
                     <div x-show="open" class="absolute z-50 mt-1 w-[200px] -left-10 bg-[#0b121e] border border-ice/30 rounded-lg shadow-xl max-h-48 overflow-y-auto custom-scrollbar" style="display: none;">
                         <div class="sticky top-0 bg-[#0b121e] p-2">
                             <input x-model="search" type="text" placeholder="Cari item..." class="w-full bg-black/50 border border-white/20 rounded px-2 py-1 text-[10px] text-white focus:border-ice outline-none">
                         </div>
-                        <template x-for="item in items.filter(i => i.name.toLowerCase().includes(search.toLowerCase()))" :key="item.id">
+                        <template x-for="item in items.filter(i => i.dname.toLowerCase().includes(search.toLowerCase()))" :key="item.id">
                             <div @click="selected = item; open = false" 
                                  class="flex items-center gap-2 px-2 py-1.5 hover:bg-ice/10 cursor-pointer border-b border-white/5">
-                                <img :src="'/storage/' + item.image" class="w-6 h-6 rounded border border-gray-700 object-cover">
-                                <span x-text="item.name" class="text-gray-300 text-xs"></span>
+                                <img :src="item.img_url" class="w-6 h-6 rounded border border-gray-700 object-cover">
+                                <span x-text="item.dname" class="text-gray-300 text-xs"></span>
                             </div>
                         </template>
                     </div>

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
-use App\Http\Controllers\DashboardControllerphp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,7 +62,7 @@ class ProfileController extends Controller
 
     // Hapus foto lama jika ada
     if ($user->avatar) {
-        Storage::delete($user->avatar);
+        Storage::disk('public')->delete($user->avatar);
     }
 
     // Simpan foto baru
@@ -74,17 +73,5 @@ class ProfileController extends Controller
     $user->update(['avatar' => $path]);
 
     return Redirect::route('profile.edit')->with('status', 'profile-updated');
-}
-// app/Http/Controllers/DashboardController.php
-
-public function index()
-{
-    // Mengambil postingan milik user yang login beserta jumlah like
-    $myPosts = Post::where('user_id', auth()->id())
-                   ->withCount('likes')
-                   ->latest()
-                   ->get();
-
-    return view('dashboard', compact('myPosts'));
 }
 }

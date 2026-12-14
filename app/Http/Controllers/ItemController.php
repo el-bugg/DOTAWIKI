@@ -21,7 +21,7 @@ class ItemController extends Controller
         $item = Item::findOrFail($id);
         
         // Mengambil guide komunitas yang merekomendasikan item ini
-        $communityGuides = Post::where('category', 'item_guide')
+        $communityGuides = Post::whereIn('category', ['item_build', 'item_guide'])
                             ->where('content', 'like', '%' . $item->dname . '%')
                             ->with('user')
                             ->latest()

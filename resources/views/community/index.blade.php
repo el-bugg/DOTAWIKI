@@ -141,7 +141,7 @@
                         </div>
 
                         <div x-show="tab === 'hero_build'" x-transition.opacity style="display: none;">
-                            @include('community.partials.form-build')
+                            @include('community.partials.form-build', ['buildCategory' => 'hero_build'])
                         </div>
 
                     </div>
@@ -206,7 +206,7 @@
                                             <div>
                                                 <h3 class="text-[#cceeff] font-bold text-xs font-cinzel tracking-wider">{{ $post->category == 'hero_build' ? 'HERO STRATEGY' : 'RECOMMENDED BUILD' }}</h3>
                                                 @php $targetHero = $heroes->firstWhere('id', $post->hero_id); @endphp
-                                                <p class="text-[10px] text-[#466d85] uppercase tracking-widest">Target Hero: {{ $targetHero ? $targetHero->name : 'Unknown' }}</p>
+                                                <p class="text-[10px] text-[#466d85] uppercase tracking-widest">Target Hero: {{ $targetHero ? $targetHero->name_localized : 'Unknown' }}</p>
                                             </div>
                                         </div>
                                         
@@ -218,8 +218,8 @@
                                                             $itemDetail = $items->firstWhere('id', $itemId); 
                                                         @endphp
                                                         @if($itemDetail)
-                                                            <div class="w-10 h-10 rounded border border-[#466d85]/50 bg-black/50 overflow-hidden relative group/item" title="{{ $itemDetail->name }}">
-                                                                <img src="{{ asset('storage/' . $itemDetail->image) }}" class="w-full h-full object-cover">
+                                                            <div class="w-10 h-10 rounded border border-[#466d85]/50 bg-black/50 overflow-hidden relative group/item" title="{{ $itemDetail->dname }}">
+                                                                <img src="{{ $itemDetail->img_url }}" class="w-full h-full object-cover">
                                                             </div>
                                                         @endif
                                                     @endif

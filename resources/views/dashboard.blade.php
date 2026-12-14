@@ -23,33 +23,44 @@
                         <div class="flex flex-col items-center text-center relative z-10">
                             <div class="relative inline-block mb-4">
                                 <div class="absolute inset-0 rounded-full border border-[#00d9ff]/30 animate-pulse"></div>
-                                <img src="{{ Auth::user()->avatar ? asset('storage/'.Auth::user()->avatar) : 'https://api.dicebear.com/7.x/avataaars/svg?seed='.Auth::user()->name }}" 
+                                <img src="{{ $user->avatar ? asset('storage/'.$user->avatar) : 'https://api.dicebear.com/7.x/avataaars/svg?seed='.$user->name }}" 
                                      class="relative w-24 h-24 rounded-full border-2 border-[#466d85] shadow-[0_0_20px_rgba(0,217,255,0.15)] object-cover ring-4 ring-black/30 group-hover:scale-105 transition duration-500">
                                 <span class="absolute bottom-1 right-1 w-3.5 h-3.5 bg-green-500 border-2 border-black rounded-full shadow-[0_0_8px_rgba(34,197,94,0.8)]"></span>
                             </div>
                             
                             <h2 class="font-cinzel text-xl text-white font-bold mb-1 tracking-wider text-shadow-[0_2px_10px_rgba(0,217,255,0.4)]">
-                                {{ Auth::user()->name }}
+                                {{ $user->name }}
                             </h2>
                             <p class="text-[#88aabb] text-[10px] mb-5 font-mono uppercase tracking-widest bg-black/40 px-3 py-1 rounded border border-[#466d85]/30">
-                                {{ '@' . strtolower(str_replace(' ', '', Auth::user()->name)) }}
+                                {{ '@' . strtolower(str_replace(' ', '', $user->name)) }}
                             </p>
                             
                             <div class="flex justify-center gap-0 w-full mb-5 bg-[#050b14]/50 rounded-lg border border-[#466d85]/30 overflow-hidden">
                                 <div class="text-center w-1/2 py-2 border-r border-[#466d85]/30 hover:bg-[#00d9ff]/5 transition cursor-default">
-                                    <span class="block text-lg font-bold text-white font-cinzel">{{ Auth::user()->followers()->count() }}</span>
+                                    <span class="block text-lg font-bold text-white font-cinzel">{{ $user->followers()->count() }}</span>
                                     <span class="text-[9px] text-[#00d9ff] uppercase tracking-widest font-bold">Followers</span>
                                 </div>
                                 <div class="text-center w-1/2 py-2 hover:bg-[#00d9ff]/5 transition cursor-default">
-                                    <span class="block text-lg font-bold text-white font-cinzel">{{ Auth::user()->following()->count() }}</span>
+                                    <span class="block text-lg font-bold text-white font-cinzel">{{ $user->following()->count() }}</span>
                                     <span class="text-[9px] text-[#00d9ff] uppercase tracking-widest font-bold">Following</span>
                                 </div>
                             </div>
 
-                            <a href="{{ route('profile.edit') }}" 
-                               class="w-full block py-2 px-4 rounded-lg bg-gradient-to-r from-[#0b1116] to-[#162032] border border-[#00d9ff]/30 text-[#00d9ff] text-[10px] font-bold uppercase tracking-[2px] hover:bg-[#00d9ff] hover:text-black hover:shadow-[0_0_15px_rgba(0,217,255,0.4)] transition-all duration-300 font-cinzel text-center">
-                                Edit Profile
-                            </a>
+                            @if($isOwnProfile)
+                                <a href="{{ route('profile.edit') }}" 
+                                   class="w-full block py-2 px-4 rounded-lg bg-gradient-to-r from-[#0b1116] to-[#162032] border border-[#00d9ff]/30 text-[#00d9ff] text-[10px] font-bold uppercase tracking-[2px] hover:bg-[#00d9ff] hover:text-black hover:shadow-[0_0_15px_rgba(0,217,255,0.4)] transition-all duration-300 font-cinzel text-center">
+                                    Edit Profile
+                                </a>
+                            @else
+                                @php $isFollowing = Auth::user()->following()->where('following_id', $user->id)->exists(); @endphp
+                                <form action="{{ route($isFollowing ? 'user.unfollow' : 'user.follow', $user) }}" method="POST" class="w-full">
+                                    @csrf
+                                    @if($isFollowing) @method('DELETE') @endif
+                                    <button class="w-full py-2 px-4 rounded-lg border text-[10px] font-bold uppercase tracking-[2px] transition-all duration-300 font-cinzel text-center {{ $isFollowing ? 'bg-[#0b1116] border-[#00d9ff]/30 text-[#00d9ff] hover:border-red-500 hover:text-red-400' : 'bg-[#00d9ff] border-[#00d9ff] text-[#050b14] hover:bg-white' }}">
+                                        {{ $isFollowing ? 'Unfollow' : 'Follow' }}
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </div>
 
@@ -94,13 +105,14 @@
 </div>
                     <div x-show="currentTab === 'posts'" class="space-y-6">
                         
+                        @if($isOwnProfile)
                         <div class="p-6 relative overflow-hidden border border-[#466d85]/30 bg-[#0b1116]/80 backdrop-blur-xl rounded-xl" x-data="{ fileName: null }">
                             <form action="{{ route('community.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 <input type="hidden" name="category" value="general">
                                 
                                 <div class="flex gap-4">
-                                    <img src="{{ Auth::user()->avatar ? asset('storage/'.Auth::user()->avatar) : 'https://api.dicebear.com/7.x/avataaars/svg?seed='.Auth::user()->name }}" class="w-10 h-10 rounded-full border border-[#466d85] object-cover">
+                                    <img src="{{ $user->avatar ? asset('storage/'.$user->avatar) : 'https://api.dicebear.com/7.x/avataaars/svg?seed='.$user->name }}" class="w-10 h-10 rounded-full border border-[#466d85] object-cover">
                                     <div class="flex-1">
                                         <textarea name="content" rows="2" class="w-full bg-[#050b14] border border-[#466d85]/50 rounded-xl p-4 text-[#cceeff] focus:border-[#00d9ff] focus:ring-1 focus:ring-[#00d9ff] resize-none text-sm placeholder-[#466d85] transition-all shadow-inner" placeholder="Apa yang sedang terjadi di Land of Dawn?"></textarea>
                                         
@@ -121,6 +133,7 @@
                                 </div>
                             </form>
                         </div>
+                        @endif
 
                         @forelse($posts as $post)
                             <div class="p-6 relative group border border-[#466d85]/30 bg-[#0b1116]/80 backdrop-blur-xl rounded-xl hover:border-[#00d9ff]/40 transition-all duration-300">

@@ -8,11 +8,6 @@ class Ability extends Model
 {
     protected $guarded = [];
 
-    protected $casts = [
-        'mana_cost' => 'array',
-        'cooldown' => 'array',
-    ];
-
     public function hero()
     {
         return $this->belongsTo(Hero::class);

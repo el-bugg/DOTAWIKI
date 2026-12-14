@@ -13,7 +13,7 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $posts = Post::where('user_id', $user->id)->withCount('likes')->latest()->get();
+        $posts = Post::where('user_id', $user->id)->withCount(['likes', 'comments'])->latest()->get();
         $isOwnProfile = true;
 
         return view('dashboard', compact('user', 'posts', 'isOwnProfile'));
@@ -22,7 +22,7 @@ class DashboardController extends Controller
     // Profil Orang Lain
     public function showUserProfile(User $user)
     {
-        $posts = Post::where('user_id', $user->id)->withCount('likes')->latest()->get();
+        $posts = Post::where('user_id', $user->id)->withCount(['likes', 'comments'])->latest()->get();
         
         // Cek apakah user yang login melihat profilnya sendiri via link public
         $isOwnProfile = (Auth::id() === $user->id);

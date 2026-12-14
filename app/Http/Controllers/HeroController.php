@@ -48,6 +48,7 @@ class HeroController extends Controller
     // Validasi kolom agar aman dari SQL Injection
     $validColumns = ['pro_pick', 'pro_win', 'pro_ban', 'name_localized'];
     if (!in_array($sort, $validColumns)) { $sort = 'pro_pick'; }
+    if (!in_array($direction, ['asc', 'desc'])) { $direction = 'desc'; }
 
     // Query utama untuk tabel analytics
     $heroes = Hero::orderBy($sort, $direction)->get();
